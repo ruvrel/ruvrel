@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" role="img" aria-label="Ruvrel. AI sees a decoy. Your app gets the real keys.">
+<defs><linearGradient id="f"><stop offset="0" stop-color="#2a0912"/><stop offset=".45" stop-color="#7a1c36"/><stop offset="1" stop-color="#1f060d"/></linearGradient><radialGradient id="g" cy=".45"><stop offset="0" stop-color="#3d101d"/><stop offset="1" stop-color="#0b0406"/></radialGradient></defs>
+<path fill="url(#g)" d="M0 0h1280v440H0z"/>
+<g id="c"><path d="M0 0H62C50 150 44 300 30 440H-26C-10 300 -6 150 0 0Z" fill="url(#f)"/>
+<path d="M62 0H124C112 150 98 300 78 440H22C44 300 56 150 62 0Z" fill="url(#f)"/>
+<path d="M124 0H186C174 150 152 300 126 440H70C98 300 118 150 124 0Z" fill="url(#f)"/>
+<path d="M186 0H248C236 150 206 300 174 440H118C152 300 180 150 186 0Z" fill="url(#f)"/>
+<path d="M248 0H310C298 150 260 300 222 440H166C206 300 242 150 248 0Z" fill="url(#f)"/>
+<path d="M310 0H372C360 150 314 300 270 440H214C260 300 304 150 310 0Z" fill="url(#f)"/></g>
+<g transform="matrix(-1 0 0 1 1280 0)"><path d="M0 0H62C50 150 44 300 30 440H-26C-10 300 -6 150 0 0Z" fill="url(#f)"/>
+<path d="M62 0H124C112 150 98 300 78 440H22C44 300 56 150 62 0Z" fill="url(#f)"/>
+<path d="M124 0H186C174 150 152 300 126 440H70C98 300 118 150 124 0Z" fill="url(#f)"/>
+<path d="M186 0H248C236 150 206 300 174 440H118C152 300 180 150 186 0Z" fill="url(#f)"/>
+<path d="M248 0H310C298 150 260 300 222 440H166C206 300 242 150 248 0Z" fill="url(#f)"/>
+<path d="M310 0H372C360 150 314 300 270 440H214C260 300 304 150 310 0Z" fill="url(#f)"/></g>
+<g fill="#dcbd85" fill-rule="evenodd" transform="translate(478 74) scale(.565)"><path transform="translate(-7 0)" d="M10 200V0H52A38 56 0 0 1 68 108L96 200H62L42 118V200ZM42 34V84H50A12 25 0 0 0 50 34Z"/><path transform="translate(97 0)" d="M10 0H42V150A10 18 0 0 0 62 150V0H94V150A42 50 0 0 1 10 150Z"/><path transform="translate(200 0)" d="M3 0H36L50 126L64 0H97L67 200H33Z"/><path transform="translate(299 0)" d="M10 200V0H52A38 56 0 0 1 68 108L96 200H62L42 118V200ZM42 34V84H50A12 25 0 0 0 50 34Z"/><path transform="translate(401 0)" d="M10 0H82V34H42V82H76V116H42V166H82V200H10Z"/><path transform="translate(491 0)" d="M10 0H42V166H80V200H10Z"/></g>
+<text x="640" y="272" text-anchor="middle" fill="#f6eee8" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="52" font-weight="600">AI sees a decoy.</text>
+<text x="640" y="338" text-anchor="middle" fill="#f6eee8" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="52" font-weight="600">Your app gets the real keys.</text>
+</svg>

@@ -1,0 +1,153 @@
+# Runs the tests on real Linux, macOS and Windows machines, then installs ruvrel
+# there and on several Linux distributions. No secrets.
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: go vet ./...
+      - run: go test -count=1 -v ./...
+
+  # Attacks ruvrel as another program of the same user: reads its memory and
+  # files, damages them, fills the disk, kills it in the middle.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: CGO_ENABLED=0 go build -trimpath -o out/ruvrel . && python3 tools/attack.py out/ruvrel
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache: false
+      - run: sh tools/release.sh && cp install.sh install.ps1 out/download/
+      - name: a server like GitHub's, which sends scripts as text
+        run: |
+          cat > out/download/serve.py <<'PY'
+          import http.server
+          kinds = http.server.SimpleHTTPRequestHandler.extensions_map
+          kinds[".ps1"] = kinds[".sh"] = "text/plain"
+          http.server.test(HandlerClass=http.server.SimpleHTTPRequestHandler, port=8000, bind="127.0.0.1")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: download
+          path: out/download
+
+  # The install line is taken from the site itself, so what people copy is what
+  # was tried. Only the address is changed to this machine.
+  site:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: download
+          path: srv
+      - name: install as the site says
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $sys = if ($IsWindows) { "Windows" } elseif ($IsMacOS) { "macOS" } else { "Linux" }
+          $page = Get-Content site/index.html -Raw -Encoding utf8
+          $found = [regex]::Match($page, "(?s)<summary class=`"big`">$sys</summary>.*?<pre[^>]*>(.*?)</pre>")
+          if (-not $found.Success) { throw "no install line for $sys" }
+          $line = [Net.WebUtility]::HtmlDecode($found.Groups[1].Value)
+          Write-Output $line
+          $line = $line.Replace("https://raw.githubusercontent.com/ruvrel/ruvrel/main/", "http://127.0.0.1:8000/")
+          if (-not $line.Contains("127.0.0.1")) { throw "the address in the line is another one" }
+          $python = if ($IsWindows) { "python" } else { "python3" }
+          $server = Start-Process $python "serve.py" -WorkingDirectory srv -PassThru
+          foreach ($i in 1..20) { try { Invoke-WebRequest http://127.0.0.1:8000/SHA256SUMS.txt | Out-Null; break } catch { Start-Sleep 1 } }
+          $env:RUVREL_FROM = "http://127.0.0.1:8000"
+          if ($IsWindows) {
+            Set-Content line.ps1 $line
+            powershell -NoProfile -ExecutionPolicy Bypass -File line.ps1   # Windows PowerShell 5.1
+            if ($LASTEXITCODE) { exit 1 }
+            ./line.ps1                                                     # PowerShell 7, over the first one
+            $env:Path = [Environment]::GetEnvironmentVariable("Path", "User")
+          } else {
+            Set-Content line.sh $line
+            bash -e line.sh
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          Stop-Process $server.Id
+          Set-Location $HOME
+          ruvrel version
+          if ($LASTEXITCODE) { exit 1 }
+
+  linux:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: archlinux:latest
+            get: curl -fsSL
+            package: pacman --noconfirm -U /srv/ruvrel-linux-x64.pkg.tar.gz && pacman -Qkk ruvrel
+          - image: fedora:latest
+            get: curl -fsSL
+            package: dnf install -y /srv/ruvrel-linux-x64.rpm && rpm -V ruvrel
+          - image: opensuse/tumbleweed:latest
+            get: curl -fsSL
+            package: zypper --non-interactive install --allow-unsigned-rpm /srv/ruvrel-linux-x64.rpm && rpm -V ruvrel
+          - image: debian:stable
+            before: apt-get update -q && apt-get install -yq curl
+            get: curl -fsSL
+            package: apt-get install -yq /srv/ruvrel-linux-x64.deb && dpkg -V ruvrel
+          - image: ubuntu:latest
+            before: apt-get update -q && apt-get install -yq curl
+            get: curl -fsSL
+            package: apt-get install -yq /srv/ruvrel-linux-x64.deb && dpkg -V ruvrel
+          - image: alpine:latest
+            get: wget -qO-
+    name: ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: download
+          path: srv
+      - name: install with the one line, then with the package
+        env:
+          BEFORE: ${{ matrix.before }}
+          GET: ${{ matrix.get }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          (cd srv && python3 serve.py >/dev/null 2>&1 &)
+          for i in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:8000/install.sh && break; sleep 1; done
+          docker run --rm --network host -v "$PWD/srv:/srv:ro" -e RUVREL_FROM=http://127.0.0.1:8000 "${{ matrix.image }}" sh -ec "
+            ${BEFORE:-:}
+            $GET http://127.0.0.1:8000/install.sh | sh
+            ruvrel version
+            rm /usr/local/bin/ruvrel
+            if [ -n '$PACKAGE' ]; then
+              ${PACKAGE:-:}
+              /usr/bin/ruvrel version
+            fi"

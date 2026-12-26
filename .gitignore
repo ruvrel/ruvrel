@@ -1,0 +1,7 @@
+out/
+.env
+.env.*
+*.pem
+*.key
+*.log
+.claude/settings.local.json
