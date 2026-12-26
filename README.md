@@ -9,6 +9,7 @@
 <a href="#start-in-one-minute"><b>Start</b></a> ·
 <a href="#how-it-works"><b>How it works</b></a> ·
 <a href="#what-it-does-not-do"><b>Limits</b></a>
+· <a href="https://ko-fi.com/ruvrel"><b>☕ Buy me a coffee</b></a>
 </p>
 
 AI coding tools can read every file in your project, also `.env`.
@@ -194,6 +195,13 @@ help this project can get.
 
 Other tools have a similar aim, for example Cloak, Tene and enject. Look at
 them too, and take the one that fits you.
+
+## Support
+
+Ruvrel is free. If it saved you a key:
+
+<a href="https://ko-fi.com/ruvrel"><img src="assets/coffee.svg" alt="Buy me a coffee" height="56"></a>
+
 
 ## License
 
