@@ -170,6 +170,10 @@ browser.
 ## What it does not do
 
 - It does not hide what an AI tool has read before. Change those keys.
+  `ruvrel on` does not start while a value of `.env` is still in the records of
+  the AI tools it knows, or in what Git keeps. It cannot see every copy.
+- An AI tool that can edit your project can change its code, so that the code
+  gives the values away the next time you use `ruvrel run`. Look at the changes first.
 - A program that you start with `ruvrel run` has the real values. It can print
   them, and a tool that watches it can see that.
 - It does not protect against root, an administrator, or malware that records

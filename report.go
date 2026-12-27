@@ -65,6 +65,8 @@ func (x place) advice() string {
 		return "Type ruvrel on again, or ruvrel off to see what changed."
 	case strings.HasPrefix(x.file, "running program"):
 		return "Close that program. If it is an AI tool or a program you do not know, replace the secret with a new one."
+	case strings.Contains(x.what, " from .env, "+keptBy):
+		return "Deleting it is not enough: it was read or sent before. Make a new key at the service, put it in .env, and switch the old one off."
 	case strings.HasPrefix(x.what, "looks like"):
 		return "Look at it. If it is a real secret, move it to .env, then replace it with a new one."
 	case strings.HasPrefix(x.what, "another env file"):

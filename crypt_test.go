@@ -74,12 +74,12 @@ func TestKeyFile(t *testing.T) {
 }
 
 func TestWeakPasswords(t *testing.T) {
-	for _, p := range []string{"", "short", "elevenchars", "aaaaaaaaaaaaaaaa", "1212121212121212", "\xff\xfe34567890123"} {
+	for _, p := range []string{"", "short", "elevenchars", "aaaaaaaaaaaaaaaa", "1212121212121212", "123456789012", "212612345678", "password1234", "P@ssw0rd2026!", "qwertyuiop12", "Admin123456!", "azertyuiop2026", "abcabcabcabcdef", "iloveyou2026", "\xff\xfe34567890123"} {
 		if weakPassword([]byte(p)) == "" {
 			t.Errorf("%q was accepted", p)
 		}
 	}
-	for _, p := range []string{password, "ثلاثة جمال هادئة", "correct horse battery"} {
+	for _, p := range []string{password, "ثلاثة جمال هادئة", "correct horse battery", "nine loud green boats", "xK9#mQ2$vL7p", "ruvrel hides my camels"} {
 		if why := weakPassword([]byte(p)); why != "" {
 			t.Errorf("%q: %s", p, why)
 		}

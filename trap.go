@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -19,6 +20,8 @@ import (
 var aiRecords = []struct{ tool, path string }{
 	{"Claude Code", ".claude/projects"},
 	{"Claude Code", ".claude/history.jsonl"},
+	{"Claude Code", ".claude/file-history"},
+	{"Claude Code", ".claude/shell-snapshots"},
 	{"Codex", ".codex/sessions"},
 	{"Codex", ".codex/archived_sessions"},
 	{"Codex", ".codex/history.jsonl"},
@@ -41,6 +44,7 @@ type catch struct {
 
 type hunt struct {
 	marks   []needle
+	whole   bool // a value inside a longer word does not count
 	caught  []catch
 	files   int
 	missed  int // too large or not readable
@@ -90,13 +94,14 @@ func (h *hunt) search(path, shown, tool string) {
 		longest = max(longest, len(m.value))
 	}
 	var names []string
+	longest += 3 // the signs around a value are needed too
 	buf := make([]byte, longest+1<<18)
 	kept := 0
-	for {
+	for first := true; ; first = false {
 		n, err := io.ReadFull(f, buf[kept:])
 		data := buf[:kept+n]
 		for _, m := range h.marks {
-			if !slices.Contains(names, m.name) && bytes.Contains(data, []byte(m.value)) {
+			if !slices.Contains(names, m.name) && h.has(data, m.value, first, err == nil) {
 				names = append(names, m.name)
 			}
 		}
@@ -114,6 +119,98 @@ func (h *hunt) search(path, shown, tool string) {
 		h.caught = append(h.caught, catch{shown, tool, names})
 	}
 }
+
+// has reports whether the piece holds the value. more means that the file goes
+// on: a value at the very end is then seen again in the next piece. One at the
+// very start of a later piece was judged in the piece before.
+func (h *hunt) has(data []byte, value string, first, more bool) bool {
+	if !h.whole {
+		return bytes.Contains(data, []byte(value))
+	}
+	for from := 0; ; {
+		i := bytes.Index(data[from:], []byte(value))
+		if i < 0 {
+			return false
+		}
+		i += from
+		end := i + len(value)
+		before := i == 0 && !first || i > 0 && wordByte(data[i-1]) && wordByte(value[0])
+		if before && i > 1 && data[i-2] == '\\' && strings.IndexByte("nrt", data[i-1]) >= 0 {
+			before = false // the end of a line, as JSON writes it
+		}
+		after := wordByte(value[len(value)-1]) && (end < len(data) && wordByte(data[end]) || end == len(data) && more)
+		if !before && !after {
+			return true
+		}
+		from = i + 1
+	}
+}
+
+// records looks through what the AI tools keep in these home folders.
+func (h *hunt) records(homes map[string]string) {
+	for home, name := range homes {
+		for _, r := range aiRecords {
+			root, err := filepath.EvalSymlinks(filepath.Join(home, filepath.FromSlash(r.path)))
+			if err != nil {
+				continue
+			}
+			if !slices.Contains(h.tools, r.tool) {
+				h.tools = append(h.tools, r.tool)
+			}
+			h.walk(root, name+"/"+r.path, r.tool, nil)
+		}
+	}
+	slices.Sort(h.tools)
+}
+
+// inJSON adds the ways a value is written inside a record: JSON puts a sign
+// before quotes and line ends, and a record can hold JSON inside JSON.
+func inJSON(look []needle) (all []needle) {
+	for _, n := range look {
+		all = append(all, n)
+		v := n.value
+		for range 2 {
+			var b bytes.Buffer
+			e := json.NewEncoder(&b)
+			e.SetEscapeHTML(false)
+			if e.Encode(v) != nil {
+				break
+			}
+			w := strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(b.String()), `"`), `"`)
+			if w == v {
+				break
+			}
+			v = w
+			all = append(all, needle{n.name, v})
+		}
+	}
+	return all
+}
+
+// recordLeaks finds the real values in what AI tools stored before.
+func recordLeaks(homes map[string]string, look []needle) (found []place, missed int) {
+	if len(look) == 0 {
+		return nil, 0
+	}
+	h := &hunt{marks: inJSON(look), whole: true}
+	h.records(homes)
+	for _, c := range h.caught {
+		where := c.where
+		for _, n := range look {
+			if strings.Contains(where, n.value) {
+				where = "(a record whose name holds the value of " + n.name + ")"
+				break
+			}
+		}
+		for _, name := range c.names {
+			found = append(found, place{where, 0, "the value of " + name + " from .env, " + keptBy + c.tool + ". Put a new key in .env", true})
+		}
+	}
+	return found, h.missed
+}
+
+// keptBy is a part of the text about copies that ruvrel cannot take back.
+const keptBy = "kept by "
 
 func (h *hunt) walk(root, shown, tool string, skip func(rel string, d fs.DirEntry) bool) {
 	filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
@@ -177,20 +274,7 @@ func trap(args []string, out, errOut io.Writer) int {
 	})
 	homes := containerHomes(os.Getenv("PREFIX"))
 	homes[p.home] = "~"
-	for home, name := range homes {
-		for _, r := range aiRecords {
-			root := filepath.Join(home, filepath.FromSlash(r.path))
-			root, err := filepath.EvalSymlinks(root)
-			if err != nil {
-				continue
-			}
-			if !slices.Contains(h.tools, r.tool) {
-				h.tools = append(h.tools, r.tool)
-			}
-			h.walk(root, name+"/"+r.path, r.tool, nil)
-		}
-	}
-	slices.Sort(h.tools)
+	h.records(homes)
 
 	looked := "this project"
 	if len(h.tools) > 0 {

@@ -336,7 +336,30 @@ func (p *project) outside(s *scan, m *Mirage) {
 		s.large += large
 		s.places = append(s.places, found...)
 	}
+	kept, missed := recordLeaks(homes, look)
+	s.places = append(s.places, kept...)
+	s.records = missed
 	s.places = append(s.places, runningLeaks(p.env(), look)...)
+	git := gitFolder(p.dir)
+	if git == "" {
+		return
+	}
+	s.git = gitPartly
+	if m == nil {
+		return
+	}
+	g := searchGit(git, look)
+	for _, x := range m.secrets {
+		if g.found[x.name] {
+			s.places = append(s.places, place{".git", 0, "the value of " + x.name + " from .env, " + keptBy + "Git. Put a new key in .env", true})
+		}
+	}
+	if g.oldEnv && s.simple > 0 && len(g.found) == 0 {
+		s.places = append(s.places, place{".git", 0, "looks like Git keeps an old .env. " + plural(s.simple, "value") + " of .env could not be searched for in it", false})
+	}
+	if !g.missed {
+		s.git = gitRead
+	}
 }
 
 // folderPath holds the name of the project folder in clear text, so that a
@@ -443,6 +466,13 @@ func (p *project) unlockHidden(say func(string)) (*hidden, *keys, error) {
 			return nil, nil, err
 		}
 	}
+	if mine == nil && !p.keyKnown(k) {
+		// The project may come from somebody else, who then knows this key.
+		k.foreign = true
+		say("ruvrel: this project was opened with the key it brought along (" + spareName + "). That key is not used for anything else.\n" +
+			"ruvrel: if this project is yours: after ruvrel off, ruvrel on gives it a new key of this device.")
+		return h, k, nil
+	}
 	say("ruvrel: the copy in ruvrel's own folder was missing or damaged. The one in this project (" + spareName + ") is good.")
 	if foreign {
 		return h, k, nil
@@ -541,6 +571,13 @@ func turnOn(args []string, out, errOut io.Writer) int {
 	}
 	if n := len(s.places); n > 0 {
 		fmt.Fprintf(errOut, "ruvrel: warning: %s may show a secret. Type: ruvrel check\n", plural(n, "other place"))
+	}
+
+	if s.git == gitPartly {
+		say("ruvrel: warning: not everything that Git keeps could be looked at. If .env was ever in Git, change its keys.")
+	}
+	if s.records > 0 {
+		say("ruvrel: warning: " + plural(s.records, "record") + " of AI tools could not be read.")
 	}
 
 	k, err := p.unlock(say)

@@ -18,6 +18,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -297,7 +298,77 @@ func weakPassword(b []byte) string {
 	if len(kinds) < 6 {
 		return "that repeats the same few characters"
 	}
+	if easyToGuess(string(b)) {
+		return "that is easy to guess: common words, numbers in order or keys side by side. A few words together that have nothing to do with each other are better"
+	}
 	return ""
+}
+
+// commonWords are what people, and programs that guess, try first.
+var commonWords = []string{
+	"password", "passwort", "passwd", "pass", "motdepasse", "contrasena", "secret", "admin", "administrator", "root", "user",
+	"login", "welcome", "letmein", "changeme", "default", "master", "test", "guest", "access", "hello", "qwerty", "azerty",
+	"iloveyou", "love", "monkey", "dragon", "football", "baseball", "superman", "batman", "sunshine", "princess", "shadow",
+	"google", "android", "termux", "ruvrel", "claude", "github", "env", "abc", "123",
+}
+
+var keyRows = []string{
+	"abcdefghijklmnopqrstuvwxyz", "01234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm", "azertyuiop", "qsdfghjklm", "wxcvbn",
+	"1qaz2wsx3edc4rfv5tgb6yhn7ujm", "1q2w3e4r5t6y7u8i9o0p", "!@#$%^&*()",
+}
+
+var plainSigns = strings.NewReplacer("@", "a", "4", "a", "3", "e", "1", "i", "!", "i", "0", "o", "$", "s", "5", "s", "7", "t")
+
+// easyToGuess counts how many pieces a password is made of. A common word, a
+// row of keys or a year is worth two signs, however long it is, and a repeat one.
+// This catches the usual bad ones. It does not prove that a password is good.
+func easyToGuess(password string) bool {
+	text := []rune(strings.ToLower(password))
+	numbers := true
+	for _, r := range text {
+		numbers = numbers && r >= '0' && r <= '9'
+	}
+	if numbers {
+		return true
+	}
+	worth := 0
+	for i := 0; i < len(text); {
+		size := 1
+		for n := len(text) - i; n >= 3; n-- {
+			if knownPiece(string(text[:i]), string(text[i:i+n])) {
+				size = n
+				break
+			}
+		}
+		if size > 1 && strings.Contains(string(text[:i]), string(text[i:i+size])) {
+			worth++
+		} else {
+			worth += min(size, 2)
+		}
+		i += size
+	}
+	return worth < 8
+}
+
+func knownPiece(before, piece string) bool {
+	if strings.Contains(before, piece) || strings.Trim(piece, piece[:1]) == "" ||
+		len(piece) == 4 && (piece[:2] == "19" || piece[:2] == "20") && strings.Trim(piece, "0123456789") == "" {
+		return true
+	}
+	plain := plainSigns.Replace(piece)
+	for _, w := range commonWords {
+		if piece == w || plain == w {
+			return true
+		}
+	}
+	back := []rune(piece)
+	slices.Reverse(back)
+	for _, row := range keyRows {
+		if strings.Contains(row, piece) || strings.Contains(row, string(back)) {
+			return true
+		}
+	}
+	return false
 }
 
 // ask and showCode are replaced in the tests.

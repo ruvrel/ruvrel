@@ -29,6 +29,12 @@ func TestSecondCopy(t *testing.T) {
 			spoil(b)
 			switch first {
 			case "on":
+				if name == "ruvrel folder deleted" { // the key could be anybody's
+					if _, e, code := b.ruvrel("on"); code != 1 || !strings.Contains(e, "ruvrel off, then: ruvrel on") {
+						t.Errorf("%s: %d %s", name, code, e)
+					}
+					break
+				}
 				b.must("on")
 			case "run":
 				if out, e, _ := b.sh("echo $API_KEY"); out != keyValue+"\n" {
@@ -36,7 +42,7 @@ func TestSecondCopy(t *testing.T) {
 				}
 			}
 			if first != "off" { // both copies must be good again
-				if b.stored() == "" || b.read(spareName) == "" {
+				if name != "ruvrel folder deleted" && b.stored() == "" || b.read(spareName) == "" {
 					t.Errorf("%s: %s did not repair the copies", name, first)
 				}
 				os.RemoveAll(b.home + "/.ruvrel")
@@ -129,6 +135,7 @@ func TestSecondCopyStaysOutOfGit(t *testing.T) {
 	}{
 		{"", "", false}, {".env\n", "", false}, {".env.ruvrel\n", "", true}, {".env*\n!.env.ruvrel\n", "", false},
 		{"/.env.ruvrel\n", "", true}, {"", ".env*\n", true}, {"", "/.env.ruvrel\n", false},
+		{"!.env.ruvrel\n", ".env*\n", false}, {"!*.ruvrel\n", ".env*\n", false}, {".env*\n", "!.env.ruvrel\n", true},
 	} {
 		b := newBox(t)
 		up := filepath.Dir(b.dir)
@@ -145,6 +152,46 @@ func TestSecondCopyStaysOutOfGit(t *testing.T) {
 			if _, e, code := b.ruvrel("on"); code != 1 || !strings.Contains(e, "already tracks") {
 				t.Error(e)
 			}
+		}
+	}
+}
+
+// Somebody gives you a project and its password. The key inside it must never
+// protect your own projects: that person has it too.
+func TestKeyOfAStrangerIsNotTaken(t *testing.T) {
+	stranger := newBox(t)
+	stranger.must("on")
+	for _, first := range []string{"run", "check", "off"} {
+		b := newBox(t)
+		mine := b.dir
+		b.dir = filepath.Join(b.home, "given")
+		os.MkdirAll(b.dir, 0o755)
+		b.write(envName, stranger.read(envName))
+		b.write(spareName, stranger.read(spareName))
+		b.typed = []string{password}
+		if first == "run" {
+			if out, e, _ := b.sh("echo $API_KEY"); out != keyValue+"\n" || !strings.Contains(e, "brought along") {
+				t.Error(out, e)
+			}
+		} else {
+			b.ruvrel(first)
+		}
+		if _, err := os.Stat(b.home + "/.ruvrel/key"); err == nil {
+			t.Fatalf("%s: the key of a stranger was stored", first)
+		}
+		os.Remove(filepath.Join(b.dir, envName))
+		b.dir = mine
+		b.typed = []string{"nine loud green boats", "nine loud green boats"}
+		b.must("on")
+		var a, c spareFile
+		json.Unmarshal([]byte(stranger.read(spareName)), &a)
+		json.Unmarshal([]byte(b.read(spareName)), &c)
+		k, err := a.Key.open([]byte(password))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.open(k) != nil {
+			t.Errorf("%s: the stranger can open the file", first)
 		}
 	}
 }

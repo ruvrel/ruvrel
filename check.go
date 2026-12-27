@@ -37,7 +37,16 @@ type scan struct {
 	closed  int // files that could not be read
 	simple  int // values too short or too plain to look for
 	files   int
+	records int    // records of AI tools that could not be read
+	git     string // how far old versions in Git were read, or ""
 }
+
+// Both are said under "Not checked": in old versions only the values of .env
+// are looked for, not everything that looks like a secret.
+const (
+	gitPartly = "old versions kept by Git"
+	gitRead   = "old versions kept by Git, except for the values of .env"
+)
 
 const maxFileSize = 5 << 20 // 5 MB
 
@@ -491,7 +500,7 @@ func inspect(p *project, say func(string)) (*findings, error) {
 	for _, x := range []struct {
 		n    int
 		word string
-	}{{s.links, "link"}, {s.large, "file"}, {s.closed, "unreadable file"}, {s.simple, "value"}} {
+	}{{s.links, "link"}, {s.large, "file"}, {s.closed, "unreadable file"}, {s.records, "record"}, {s.simple, "value"}} {
 		if x.n == 0 {
 			continue
 		}
@@ -499,13 +508,15 @@ func inspect(p *project, say func(string)) (*findings, error) {
 		switch x.word {
 		case "file":
 			text += " larger than 5 MB"
+		case "record":
+			text += " of AI tools that could not be read"
 		case "value":
 			text += " too short or too common to search for"
 		}
 		not = append(not, text)
 	}
-	if _, err := os.Lstat(filepath.Join(p.dir, ".git")); err == nil {
-		not = append(not, "old versions kept by Git")
+	if s.git != "" {
+		not = append(not, s.git)
 	}
 	if notSeen != "" {
 		not = append(not, notSeen)

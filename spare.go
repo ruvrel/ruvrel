@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 )
@@ -37,11 +38,11 @@ func parseSpare(data []byte) *spareFile {
 
 // readSpare returns nil when there is no usable copy in the project.
 func (p *project) readSpare() *spareFile {
-	path := filepath.Join(p.dir, spareName)
-	if info, err := os.Lstat(path); err != nil || !info.Mode().IsRegular() || info.Size() > maxFileSize {
+	file := filepath.Join(p.dir, spareName)
+	if info, err := os.Lstat(file); err != nil || !info.Mode().IsRegular() || info.Size() > maxFileSize {
 		return nil
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(file)
 	if err != nil {
 		return nil
 	}
@@ -157,6 +158,28 @@ func (p *project) keyInUse(f *keyFile) bool {
 	return false
 }
 
+// keyKnown reports whether this device hid something with the key before. Only
+// then may the key that a project carries become the key of this device.
+func (p *project) keyKnown(k *keys) bool {
+	if h, err := p.load(k); err == nil {
+		clear(h.Real)
+		return true
+	}
+	files, _ := filepath.Glob(filepath.Join(p.store, "*", "folder"))
+	for _, file := range files {
+		dir, err := os.ReadFile(file)
+		if err != nil {
+			continue
+		}
+		other := &project{dir: string(dir), state: filepath.Dir(file)}
+		if h, err := other.load(k); err == nil {
+			clear(h.Real)
+			return true
+		}
+	}
+	return false
+}
+
 // setKeyAside keeps a damaged or foreign key file under another name.
 func (p *project) setKeyAside() error {
 	return os.Rename(p.keyPath(), filepath.Join(p.store, freeName(p.store, "key-damaged")))
@@ -185,10 +208,10 @@ func (p *project) forgetOldPlace(h *hidden, k *keys) {
 // spareStaysHome refuses when Git could send the copy away. It is encrypted,
 // but on the internet anyone could try passwords on it for ever.
 func spareStaysHome(dir string) error {
-	yes := false
+	yes, decided := false, false // the rules nearest to the project win, as in Git
 	for at, first := dir, true; ; at, first = filepath.Dir(at), false {
-		if !yes {
-			yes = ignoresSpare(at, first)
+		if !decided {
+			yes, decided = ignoresSpare(at, first)
 		}
 		if _, err := os.Lstat(filepath.Join(at, ".git")); err == nil {
 			if index, _ := os.ReadFile(filepath.Join(at, ".git", "index")); bytes.Contains(index, []byte(spareName+"\x00")) {
@@ -205,9 +228,10 @@ func spareStaysHome(dir string) error {
 	}
 }
 
-func ignoresSpare(dir string, here bool) bool {
+// ignoresSpare reads one .gitignore. decided is false when no line in it is
+// about the copy.
+func ignoresSpare(dir string, here bool) (yes, decided bool) {
 	data, _ := os.ReadFile(filepath.Join(dir, ".gitignore"))
-	yes := false
 	for _, line := range strings.Split(string(data), "\n") {
 		rule, not := strings.CutPrefix(strings.TrimSpace(line), "!")
 		rule = strings.TrimPrefix(rule, "**/")
@@ -216,8 +240,13 @@ func ignoresSpare(dir string, here bool) bool {
 		}
 		switch rule {
 		case spareName, ".env*", ".env.*", "*.ruvrel", ".*":
-			yes = !not
+			yes, decided = !not, true
+		default:
+			// Any other line that takes the copy back in counts too.
+			if match, _ := path.Match(rule, spareName); match && not {
+				yes, decided = false, true
+			}
 		}
 	}
-	return yes
+	return yes, decided
 }
