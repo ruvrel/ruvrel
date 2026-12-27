@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+<a href="https://ruvrel.com"><b>Site</b></a> ·
 <a href="#install"><b>Install</b></a> ·
 <a href="#start-in-one-minute"><b>Start</b></a> ·
 <a href="#how-it-works"><b>How it works</b></a> ·
