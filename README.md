@@ -10,7 +10,7 @@
 <a href="#start-in-one-minute"><b>Start</b></a> ·
 <a href="#how-it-works"><b>How it works</b></a> ·
 <a href="#what-it-does-not-do"><b>Limits</b></a>
-· <a href="https://ko-fi.com/ruvrel"><b>☕ Buy me a second coffee</b></a>
+· <a href="https://ko-fi.com/ruvrel"><b>☕ Buy me a coffee</b></a>
 </p>
 
 AI coding tools can read every file in your project, also `.env`.
@@ -205,7 +205,7 @@ them too, and take the one that fits you.
 
 Ruvrel is free. If it saved you a key:
 
-<a href="https://ko-fi.com/ruvrel"><img src="assets/coffee.svg" alt="Buy me a second coffee" height="56"></a>
+<a href="https://ko-fi.com/ruvrel"><img src="assets/coffee.svg" alt="Buy me a coffee" height="56"></a>
 
 
 ## License
