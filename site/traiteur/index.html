@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-mode="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8IUwSoRcRSirl/CarCwoYJPyk9Ia2UVtncszLwSb9io=' 'sha256-x1J0tpmIpm/DG3jPlDRxyoawl75iC8Z8cECm5XFUpqk=' 'sha256-Gn9UWqjHetGx09tPKDSXNnotreXvJ8tlEmc1NC1u2bE=' 'sha256-xWTL8mdWkDenAIhzjDG1qo/JNx6Qcuo/W7cd8t+CuN0=' 'sha256-Wy3mTqKRL/Cuytjl1DP1JGTJd6r7rEOTZrnBkdHwXkM=' 'sha256-9vIrKE++hyCqxI6AwYY13AT3+hBcXh/pjAWVgmx3sMw=' 'sha256-lSJiV1to6SNVIt2dU71z8gSF1BVYru/ZhwPn9kMuLoc='; script-src 'sha256-ztKU1nKFKTIGKTJxYHS2IZOq7kTTMf14N4vmy+cPg5Q=' 'sha256-cSh6iBete8RUNt7dUwkj5TS6oS2u20Pg0z/ZFkjUEtk=' 'sha256-zS3AHCWcFtJOUA+mpmYURnXks5aQX1SHTHop2UsRqGA='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-8IUwSoRcRSirl/CarCwoYJPyk9Ia2UVtncszLwSb9io=' 'sha256-eSE2ox1VLzJwCd/BjV4npN/zp6iDq6PxgDA7l7BfGCI=' 'sha256-Gn9UWqjHetGx09tPKDSXNnotreXvJ8tlEmc1NC1u2bE=' 'sha256-xWTL8mdWkDenAIhzjDG1qo/JNx6Qcuo/W7cd8t+CuN0=' 'sha256-Wy3mTqKRL/Cuytjl1DP1JGTJd6r7rEOTZrnBkdHwXkM=' 'sha256-9vIrKE++hyCqxI6AwYY13AT3+hBcXh/pjAWVgmx3sMw=' 'sha256-lSJiV1to6SNVIt2dU71z8gSF1BVYru/ZhwPn9kMuLoc='; script-src 'sha256-fb1076Zl5TEhfVju4bnVs4zWZcWtDZPHlLRUENvlEng=' 'sha256-cSh6iBete8RUNt7dUwkj5TS6oS2u20Pg0z/ZFkjUEtk=' 'sha256-TZrsQxEZzox/J5ZguQ7nx77SKBGnQMweBcXtS92fFR0='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Ruvrel، نموذج موقع لمموّني الحفلات</title>
 <meta name="description" content="نموذج موقع من Ruvrel لمموّني الحفلات بالمغرب.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,6 +37,9 @@
   if(l!=='ar'){r.classList.add('wait');setTimeout(function(){r.classList.remove('wait')},4000)}
   var m=get('localStorage','rv-mode');
   if(!/^(dark|light)$/.test(m||''))m=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  /* Samsung Internet repaints light pages in its own dark colours and gives a page no way to refuse or to know.
+     There the page keeps its own dark design, which survives the repainting, and offers no light button that would seem broken. */
+  if(/SamsungBrowser/i.test(navigator.userAgent)){m='dark';r.dataset.fixed=''}
   r.lang=l;r.dir=l==='ar'?'rtl':'ltr';r.dataset.mode=m;
   document.querySelector('meta[name=theme-color]').content=m==='dark'?'#2a0a13':'#fbf7ef';
 })();
@@ -93,7 +96,10 @@ a{color:inherit}
 .tools [aria-pressed=true]{color:var(--gold);background:linear-gradient(currentColor,currentColor) 50% 35px/22px 2px no-repeat}
 .tools svg{width:22px;height:22px}
 .sun,[data-mode=dark] .moon{display:none}[data-mode=dark] .sun{display:block}
-@media(hover:hover){.wa:hover{background:#edcf9d}.links a:hover{color:var(--gold)}.tools button:hover{color:var(--gold)}}
+/* light words on a dark ground everywhere: the one pairing a repainting browser leaves alone */
+[data-fixed] #mode{display:none}[data-fixed] .demo{background:var(--wine2);color:var(--gold)}
+[data-fixed] .wa,[data-fixed] .wa:active{background:#7d2036;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--gold)}
+@media(hover:hover){.wa:hover{background:#edcf9d}[data-fixed] .wa:hover{background:#93294a}.links a:hover{color:var(--gold)}.tools button:hover{color:var(--gold)}}
 @media(max-width:359px){.top .in{padding-inline:14px;gap:8px}.logo{font-size:25px}}
 @media(max-width:299px){.tools{gap:0}.tools button{width:40px}}
 @media(min-width:860px){.links{display:flex;margin-inline-start:auto}.tools{margin-inline-start:0}}
@@ -342,7 +348,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const save=(s,k,v)=>{try{self[s].setItem(k,v)}catch(e){}};
 try{localStorage.removeItem('rv-lang')}catch(e){} /* earlier versions kept the language for good */
 let picked='picked' in root.dataset;
-let chosen=/^(dark|light)$/.test(get('rv-mode')||'');
+let chosen='fixed' in root.dataset||/^(dark|light)$/.test(get('rv-mode')||'');
 const label=()=>{const t=T[root.lang],s=root.dataset.mode==='dark'?t.toLight:t.toDark;$('mode').setAttribute('aria-label',s);$('mode').title=s};
 /* in sentences, words of up to three letters (et, aux, the, in) stay with the next word, so no line ends on one */
 const tie=s=>{const w=s.split(' ');let o=w[0];for(let i=1;i<w.length;i++)o+=(w[i-1].length<4&&!/[0-9.,:;]/.test(w[i-1])?'\u00a0':' ')+w[i];return o};
