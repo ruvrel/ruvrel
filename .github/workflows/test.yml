@@ -1,7 +1,11 @@
 # Runs the tests on real Linux, macOS and Windows machines, then installs ruvrel
 # there and on several Linux distributions. No secrets.
 name: test
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore: [site/traiteur/**] # sample pages, nothing of ruvrel is in them
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
