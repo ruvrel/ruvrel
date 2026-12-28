@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ibVA4aAIWOVEGr7b31dGiX0RPf+QVXlUJ7h/E66Lqfg=' 'sha256-x1J0tpmIpm/DG3jPlDRxyoawl75iC8Z8cECm5XFUpqk=' 'sha256-Gn9UWqjHetGx09tPKDSXNnotreXvJ8tlEmc1NC1u2bE=' 'sha256-xWTL8mdWkDenAIhzjDG1qo/JNx6Qcuo/W7cd8t+CuN0=' 'sha256-Wy3mTqKRL/Cuytjl1DP1JGTJd6r7rEOTZrnBkdHwXkM=' 'sha256-7MBO9DGMFIBQNoqsNLhhMuzoFTpN78pmf/OP3IqhBSQ=' 'sha256-lSJiV1to6SNVIt2dU71z8gSF1BVYru/ZhwPn9kMuLoc='; script-src 'sha256-ztKU1nKFKTIGKTJxYHS2IZOq7kTTMf14N4vmy+cPg5Q=' 'sha256-cSh6iBete8RUNt7dUwkj5TS6oS2u20Pg0z/ZFkjUEtk=' 'sha256-zS3AHCWcFtJOUA+mpmYURnXks5aQX1SHTHop2UsRqGA='; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ruvrel، نموذج موقع لمموّني الحفلات</title>
+<meta name="description" content="نموذج موقع من Ruvrel لمموّني الحفلات بالمغرب.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2a0a13">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ruvrel.com/traiteur/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruvrel">
+<meta property="og:url" content="https://ruvrel.com/traiteur/">
+<meta property="og:title" content="نموذج موقع لمموّني الحفلات | Modèle de site pour traiteurs">
+<meta property="og:description" content="صفحة واحدة بالعربية والفرنسية والإنجليزية: الزبون يختار المناسبة، فيجد رسالته مكتوبة في واتساب.">
+<meta property="og:image" content="https://ruvrel.com/traiteur/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نموذج موقع من Ruvrel لمموّني الحفلات">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23300a16' d='M0 0h100v100H0z'/%3E%3Cpath fill='%23dcbd85' d='M10 200V0H52A38 56 0 0 1 68 108L96 200H62L42 118V200ZM42 34V84H50A12 25 0 0 0 50 34Z' fill-rule='evenodd' transform='translate(29.5 16) scale(.38 .34)'/%3E%3C/svg%3E">
+<script>
+/* Every opening follows the phone's language, or French when it is none of the three.
+   The visitor can then change it: a refresh, or coming back from WhatsApp, keeps that choice. */
+(function(){
+  var r=document.documentElement,ok=/^(ar|fr|en)$/;
+  function get(s,k){try{return self[s].getItem(k)}catch(e){return null}}
+  self.phoneLang=function(){var l=(navigator.language||'').toLowerCase().split(/[-_]/)[0];return ok.test(l)?l:'fr'};
+  var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var l=document.wasDiscarded||nav&&/^(reload|back_forward)$/.test(nav.type)?get('sessionStorage','rv-lang'):null;
+  if(ok.test(l||''))r.dataset.picked='';else l=phoneLang();
+  /* the HTML is written in Arabic: other languages wait for their words, a blink, instead of flashing Arabic */
+  if(l!=='ar'){r.classList.add('wait');setTimeout(function(){r.classList.remove('wait')},4000)}
+  var m=get('localStorage','rv-mode');
+  if(!/^(dark|light)$/.test(m||''))m=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.lang=l;r.dir=l==='ar'?'rtl':'ltr';r.dataset.mode=m;
+  document.querySelector('meta[name=theme-color]').content=m==='dark'?'#2a0a13':'#fbf7ef';
+})();
+</script>
+<link rel="preload" href="fonts/cormorant-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tajawal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tajawal-700.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(document.documentElement.lang==='ar')document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>')</script>
+<!-- Fonts: Amiri, Cormorant Garamond and Tajawal, SIL Open Font License 1.1, cut to the letters of this page -->
+<style>
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-700.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(fonts/cormorant-700.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(fonts/tajawal-400.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(fonts/tajawal-500.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:700;font-display:swap;src:url(fonts/tajawal-700.woff2) format("woff2")}
+:root{color-scheme:light;--wine:#2a0a13;--wine2:#3d101d;--gold:#e2bc7f;--cream:#fbf7ef;--ground:#fbf7ef;--ink:#2a0a13;--soft:#6b4a50;--rule:#dccbb4;--head:#6d1a2e;--disp:"Cormorant Garamond","Times New Roman",serif}
+:root[data-mode=dark]{color-scheme:dark;--ground:#170509;--ink:#fbf7ef;--soft:#d3bdb8;--rule:#4a2730;--head:#e2bc7f}
+:root:lang(ar){--disp:Amiri,"Noto Naskh Arabic","Geeza Pro",serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:#e2bc7f40;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.7 Tajawal,system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:var(--disp);font-weight:700;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,58px);line-height:1.25;color:var(--head)}
+p{margin:0}img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%);background:var(--at,50% 50%)/cover no-repeat}
+#p-tea{background-image:url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADwBACdASoUAB4APsVOoEunpCMhsAwA8BiJQBOgBERKpfb+7ZaNu5QXAhZEXjrdhxAA/uleqGXbbEUV0IdhSpD8oLZrnftKYdWkJOy3rLwP3VklKXbX5N86LyGSaKgC5NBlPS68yn+EMIAzuEfA4fovJXVMN8GzlMR2yqYZTaRFdBdm4nC5rdrOsohD43mXKnTErP9zywiAsrqJ/nXCuikCG9O2qdSXdfmwR5jthP6acMq0z3kK3YNGAdabKOZsNudIjnlheGiC2YViTQAAAA==)}
+#p-couscous{background-image:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoeABgAPtFepk6oJSMiKAqpABoJaADDOAoIp9OCkWR8ovjo9OYq9Xxx5s/8OxzXAAD+8Msuk19YgtnKJUv1a62FWfbdtJNVTe6+P1HkDgwdGFlTDylgXulLhAUFa1gMeufmxrEoRUj+THtN6ISvRCVjy3GHc66iTA26ompv+zivXb5Nb9HYrDOkYZ/qA2kAKjeYQJlze5fsmn1WcdzeJRUVH0B9qaBWznII7qkm0tYNv5prCafjpoI7G1boFha0X4F3JcBgAAA=)}
+#p-grill{background-image:url(data:image/webp;base64,UklGRkgBAABXRUJQVlA4IDwBAAAQBgCdASoeABQAPtFSoUuoJKMhsAgBABoJagCdMuu8rsAnPhJ31CNiLVZEm+NK7w3c5dDHziWPoAAA/h9PhiVG3Z9L55KSObalC8x1xOof9rAnSFUHOoTVj1p9bygDvkuaxQZK+x4FtY9CTIcCIhwy+GPzV/FShiX2Bx5h52PCzi/jKOFnoZKL/n3UK+wxKmVmY3LFnOoXjwj3m4R4QciCujLjj4cyiy692SHHiHKL3yAbOxU8VFAQ2SUejKn+iymWoyPENUcQoP4CHYjZ12UfXmYDe84JH9Ubsi+piZCSW3NVc/9hLD5nqfnn8zM5Vv2YebDaAvz8iudJ0yOmX7+odeCo+j6fOc0ciCSvFh0BHIYocHH0CMje+8G/QDNAZKndajBrTUtorgrbiinuuHwf2MDkQg+9EDqvAAAA)}
+#p-sweets{background-image:url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAADwBQCdASoeABQAPtFcpU6oJSMiKAqpABoJZADH+QAFPUFjqPYMIaaV3dGd5qB/P2sN8pM/A0/OoAD+wczkmW1MbIWAxA+7Fb+SrTNxmn770GiwraMutURH5PnimNdTkbeRw9pznB9xI0d8WL/SSKQKI4K2QFugVWL1FC3ZKVJ8iVdpZOzCqPj6N1ysOkDRnPQzxuHCkBtRzWFgo5ylcVNwvpDOWwbj+pySU9eQpNo1wF6HRJLnAvZ7jZWiN1/gtvIawm+6Q5iXXER3uFjCg60eKzL+cibs/XzvY3IDKxs0gwtQR7QuaQEYvR9zrEw/t1XCHVZl9TT8HuHFyLrOg95zUK73gJpeYCYAAA==)}
+#p-table{background-image:url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAABwBgCdASoeABMAPtFUo0uoJKMhsAgBABoJagCdMoSAFaaSwCLMGJGxeCowhX6SzyFUsEx7JVXJcWJXAygA/vaJ7WKywsqna3VZxh2xuMnDDF9E80hzEgRfr+xPtCTeg5UjNALjA/wcfgRs73zgOM9A4u9r7tklTIWraCkgF9Xm9d0yc0yND2K723Xa6u9DRf1yRMkBroGtucN85qTtHoKnF00U1zoptqc4g3wZyyfx/8m145ohLMdE23kjXRo8CieaThPTXLi4//cutQaNQ+BQTM57DdH1uveCvYhmeALpSI0wh1MXA2kvJFJEXSgaJOzE7vK/FT37bIOx1WiexG+Wc24Wo0MX5lpOoz0pXCJsAAAA)}
+.in{max-width:1200px;margin-inline:auto;padding-inline:22px}
+.sec{padding-block:clamp(56px,9vw,112px)}
+a{color:inherit}
+.wait body{visibility:hidden}
+.hint,.occ p,.plates p,.steps p,.say p,.menu li{text-wrap:balance}footer p{text-wrap:pretty}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 30px;border-radius:4px;background:var(--gold);color:#2a0a13;font-weight:700;font-size:18px;line-height:1.3;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.wa svg{width:22px;height:22px;flex:none}.wa span{padding-top:3px}
+.wa:active{background:#f0d4a6}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.day :focus-visible{outline-color:var(--head)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--gold);color:#2a0a13;text-align:center;font-weight:500;font-size:14px;line-height:1.4;padding:8px 16px 6px;text-wrap:balance}
+.top{position:sticky;top:0;z-index:9;background:var(--wine);color:var(--cream)}
+.top .in{display:flex;align-items:center;gap:20px;min-height:62px}
+.logo{font:700 29px/1 "Cormorant Garamond","Times New Roman",serif;color:var(--gold);text-decoration:none;padding-block:10px}
+.links{display:none;gap:26px}.links a{text-decoration:none;padding-block:12px 8px}
+.tools{display:flex;flex:none;gap:2px;margin-inline-start:auto}.tools div{display:flex}
+.tools button{width:44px;height:44px;border:0;border-radius:4px;background:none;color:var(--cream);font:700 16px/1 Tajawal,system-ui,Arial,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#l-fr,#l-en{padding-top:4px}
+.tools [aria-pressed=true]{color:var(--gold);background:linear-gradient(currentColor,currentColor) 50% 35px/22px 2px no-repeat}
+.tools svg{width:22px;height:22px}
+.sun,[data-mode=dark] .moon{display:none}[data-mode=dark] .sun{display:block}
+@media(hover:hover){.wa:hover{background:#edcf9d}.links a:hover{color:var(--gold)}.tools button:hover{color:var(--gold)}}
+@media(max-width:359px){.top .in{padding-inline:14px;gap:8px}.logo{font-size:25px}}
+@media(max-width:299px){.tools{gap:0}.tools button{width:40px}}
+@media(min-width:860px){.links{display:flex;margin-inline-start:auto}.tools{margin-inline-start:0}}
+
+.hero{background:var(--wine);color:var(--cream);position:relative}
+/* the photo takes its share of the screen, but never pushes the WhatsApp button off it (--rest is what the words and button need) */
+.hero .pic{margin:0;position:relative;height:40vh;--rest:408px;--share:43svh}
+:lang(ar) .hero .pic{--rest:390px;--share:38svh}
+[data-mode=light] .hero .pic{--rest:462px;--share:38svh}
+[data-mode=light]:lang(ar) .hero .pic{--rest:434px;--share:34svh}
+@supports(height:1svh){.hero .pic{height:clamp(104px,100svh - var(--rest),min(var(--share),500px))}}
+.hero .pic img{--at:50% 7%}
+.hero .pic::after{content:"";position:absolute;inset:auto 0 -1px;height:46%;background:linear-gradient(to top,var(--wine),transparent)}
+.hero .txt{position:relative;margin-top:-34px;padding-bottom:44px}
+.hero h1{font-size:clamp(42px,12.4vw,60px);line-height:1.2}
+html:not(:lang(ar)) .hero h1{font-size:clamp(38px,11vw,58px);line-height:1.08}
+.hero .lead{font-size:18px;max-width:31em;margin:12px 0 22px;line-height:1.6;color:#eadcd0;text-wrap:balance}
+.hero .wa{width:100%}
+@media(max-width:379px){.wa{padding-inline:12px;font-size:17px}.hero .lead{font-size:17px}}
+.more{display:inline-block;margin-top:14px;padding:10px 0;text-underline-offset:6px;text-decoration-color:var(--gold)}
+@media(min-width:480px){.hero .wa{width:auto}.hero .wa,.more{vertical-align:middle}.more{margin:0;margin-inline-start:26px;padding:12px 0 8px}}
+@media(min-width:860px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);min-height:min(760px,calc(100svh - 96px))}
+  .hero .pic{grid-column:2;grid-row:1;height:100%;min-height:600px}
+  .hero .pic img{position:absolute;inset:0;--at:50% 8%}
+  .hero .pic::after{inset:0 0 0 auto;width:100%;height:100%;background:linear-gradient(to right,var(--wine),transparent 34%)}
+  [dir=rtl] .hero .pic::after{background:linear-gradient(to left,var(--wine),transparent 34%)}
+  .hero .txt{grid-column:1;grid-row:1;align-self:center;margin:0;padding:48px 0;padding-inline:max(22px,calc((100vw - 1200px)/2 + 22px)) 30px}
+  .hero h1,html:not(:lang(ar)) .hero h1{font-size:clamp(60px,6.3vw,92px);line-height:1.12}
+  .hero .lead{font-size:20px;margin:20px 0 34px}
+}
+/* light: the first screen is light too, so the button visibly does something */
+[data-mode=light] .top{background:var(--cream);color:var(--wine);box-shadow:0 1px var(--rule)}
+[data-mode=light] .top .logo,[data-mode=light] .tools [aria-pressed=true]{color:var(--head)}
+[data-mode=light] .tools button{color:var(--wine)}
+[data-mode=light] .top :focus-visible,[data-mode=light] .hero :focus-visible{outline-color:var(--head)}
+[data-mode=light] .hero{background:var(--cream);color:var(--wine)}
+[data-mode=light] .hero .pic::after{display:none}
+[data-mode=light] .hero h1{color:var(--head)}
+[data-mode=light] .hero .lead{color:var(--soft)}
+[data-mode=light] .hero .wa{background:var(--head);color:var(--cream)}
+[data-mode=light] .hero .wa:active{background:var(--wine)}
+[data-mode=light] .more{text-decoration-color:var(--head)}
+@media(hover:hover){[data-mode=light] .hero .wa:hover{background:#84243b}[data-mode=light] .links a:hover,[data-mode=light] .tools button:hover{color:var(--head)}}
+@media(max-width:859px){[data-mode=light] .hero .txt{margin-top:0;padding-top:20px}}
+.zellige{display:block;width:100%;height:32px;background:var(--wine2)}
+.zellige path{fill:none;stroke:var(--gold);stroke-width:1.1}
+</style>
+<p class="demo" data-t="demo">نموذج موقع من Ruvrel لمموّني الحفلات</p>
+<header class="top"><div class="in">
+  <a class="logo" href="#top" lang="en" dir="ltr">Ruvrel</a>
+  <nav class="links"><a href="#occasions" data-t="n1">المناسبات</a><a href="#dishes" data-t="n2">الأطباق</a><a href="#contact" data-t="n3">التواصل</a></nav>
+  <div class="tools">
+    <div role="group" id="langs" aria-label="اللغة">
+      <button type="button" id="l-ar" data-l="ar" lang="ar" aria-label="العربية" aria-pressed="true">ع</button>
+      <button type="button" id="l-fr" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+      <button type="button" id="l-en" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" id="mode" aria-label="التبديل إلى الوضع الداكن">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.6 14.6A9 9 0 0 1 9.4 3.4a9 9 0 1 0 11.2 11.2Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.400M12 19.600V22M2 12h2.400M19.600 12H22M4.900 4.900l1.700 1.700M17.400 17.400l1.700 1.700M4.900 19.100l1.700-1.700M17.400 6.600l1.700-1.700"/></svg>
+    </button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <figure class="pic"><img id="p-tea" src="img/tea.webp" fetchpriority="high" width="1100" height="1654" alt="براد مغربي منقوش وكأسان على صينية" data-alt="a1"></figure>
+  <div class="txt in">
+    <h1 data-t="h1">ضيافة مغربية ترفع الرأس</h1>
+    <p class="lead" data-t="lead">عرس أو خطوبة أو عقيقة: المائدة والطعام والخدمة عند مموّن&nbsp;واحد.</p>
+    <a class="wa" data-wa="" href="https://wa.me/212712287518" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.600c4.900 0 8.800 3.500 8.800 7.900s-3.900 7.900-8.800 7.900c-1.300 0-2.500-.2-3.600-.7L3.800 20.200l1.300-3.900a7.400 7.400 0 0 1-1.900-4.800c0-4.400 3.900-7.900 8.800-7.900Z"/></svg><span data-t="cta">اطلبوا الثمن على واتساب</span></a>
+    <a class="more" href="#dishes" data-t="more">شاهدوا الأطباق</a>
+  </div>
+</section>
+<svg class="zellige" aria-hidden="true"><defs><pattern id="z" patternUnits="userSpaceOnUse"><path/></pattern></defs><rect width="100%" height="100%" fill="url(#z)"/></svg>
+
+<style>
+.occ{list-style:none;margin:32px 0 0;padding:0}
+.occ a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:20px 0;border-top:1px solid var(--rule);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.occ li:last-child a{border-bottom:1px solid var(--rule)}
+.occ .name{font-size:32px;line-height:1.3;color:var(--ink)}
+.occ p{grid-column:1;color:var(--soft)}
+.occ svg{grid-column:2;grid-row:1/3;width:30px;height:30px;color:var(--head)}
+[dir=rtl] .occ svg{transform:scaleX(-1)}
+.hint{color:var(--soft);margin-top:10px;max-width:38em}
+@media(hover:hover){.occ a:hover .name{color:var(--head)}}
+@media(min-width:860px){.occ a{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;padding:24px 0}.occ .name{font-size:42px}.occ p{grid-column:2;grid-row:1}.occ svg{grid-column:3;grid-row:1}}
+</style>
+<section class="sec day" id="occasions"><div class="in">
+  <h2 data-t="o">ما هي مناسبتكم؟</h2>
+  <p class="hint" data-t="ohint">اختاروا المناسبة، وتجدون الرسالة مكتوبة في واتساب.</p>
+  <ul class="occ">
+    <li><a data-wa="o1" href="https://wa.me/212712287518" target="_blank" rel="noopener"><span class="name" data-t="o1">العرس</span><p data-t="o1t">من الاستقبال بالشاي والحلوى إلى آخر طبق.</p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h17M14 6l6 6-6 6"/></svg></a></li>
+    <li><a data-wa="o2" href="https://wa.me/212712287518" target="_blank" rel="noopener"><span class="name" data-t="o2">الخطوبة</span><p data-t="o2t">مائدة أنيقة تجمع العائلتين.</p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h17M14 6l6 6-6 6"/></svg></a></li>
+    <li><a data-wa="o3" href="https://wa.me/212712287518" target="_blank" rel="noopener"><span class="name" data-t="o3">العقيقة</span><p data-t="o3t">وليمة عائلية، في البيت أو في القاعة.</p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h17M14 6l6 6-6 6"/></svg></a></li>
+    <li><a data-wa="o4" href="https://wa.me/212712287518" target="_blank" rel="noopener"><span class="name" data-t="o4">حفل الشركة</span><p data-t="o4t">غداء أو استقبال أو استراحة قهوة.</p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h17M14 6l6 6-6 6"/></svg></a></li>
+  </ul>
+</div></section>
+
+<style>
+.dishes{background:var(--wine);color:var(--cream)}
+.dishes h2{color:var(--gold)}
+.plates{display:grid;gap:34px;margin-top:34px}
+.plates figure{margin:0}
+.plates .ph{overflow:hidden;border-radius:4px;aspect-ratio:5/4}
+.plates figcaption{padding-top:14px}
+.plates h3{font-size:30px;line-height:1.3;color:var(--cream)}
+.plates p{color:#dccac2}
+.menu{margin-top:44px;padding-top:26px;border-top:1px solid #6b3a45}
+.menu h3{font-size:27px;color:var(--gold);line-height:1.4}
+.menu ul{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:26px}
+.menu li{break-inside:avoid;padding-block:7px;font-size:18px;line-height:1.5}
+@media(min-width:860px){
+  .plates{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;gap:40px 44px}
+  .plates figure:first-child{grid-row:1/3;display:flex;flex-direction:column}
+  .plates figure:first-child .ph{flex:1;aspect-ratio:auto}
+  .plates figure:not(:first-child) .ph{aspect-ratio:16/10}
+  .menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:30px}.menu ul{columns:4;margin:0}
+}
+</style>
+<section class="sec dishes" id="dishes"><div class="in">
+  <h2 data-t="d">الطعام هو أول ما يُذكر</h2>
+  <div class="plates">
+    <figure><div class="ph"><img id="p-couscous" src="img/couscous.webp" loading="lazy" decoding="async" width="980" height="774" alt="كسكس بالخضر في صحن مزخرف" data-alt="a2"></div><figcaption><h3 data-t="d1">الكسكس</h3><p data-t="d1t">بالخضر والبصل المعسّل، في وسط المائدة.</p></figcaption></figure>
+    <figure><div class="ph"><img id="p-grill" src="img/grill.webp" loading="lazy" decoding="async" width="1100" height="731" alt="كفتة مشوية مع الطماطم والبصل" data-alt="a3"></div><figcaption><h3 data-t="d2">المشويات</h3><p data-t="d2t">كفتة وخضر مشوية، ومعها السلطات.</p></figcaption></figure>
+    <figure><div class="ph"><img id="p-sweets" src="img/sweets.webp" loading="lazy" decoding="async" width="1000" height="664" alt="حلويات مغربية باللوز بجانب براد الشاي" data-alt="a4"></div><figcaption><h3 data-t="d3">الحلوى والشاي</h3><p data-t="d3t">حلويات اللوز والسمسم مع الشاي بالنعناع.</p></figcaption></figure>
+  </div>
+  <div class="menu"><h3 data-t="m">وعلى المائدة أيضًا</h3>
+    <ul><li data-t="m1">بسطيلة بالدجاج</li><li data-t="m2">بسطيلة بالسمك</li><li data-t="m3">دجاج محمّر بالزيتون</li><li data-t="m4">لحم بالبرقوق</li><li data-t="m5">سلطات مغربية</li><li data-t="m6">فواكه الموسم</li><li data-t="m7">كعب الغزال</li><li data-t="m8">عصائر طازجة</li></ul>
+  </div>
+</div></section>
+
+<style>
+.table{margin:0;height:clamp(260px,62vw,620px)}
+.table img{--at:50% 40%}
+.how{display:grid;gap:44px}
+.how .say p{color:var(--soft);margin-top:14px;max-width:32em;font-size:18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);padding-block:18px;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(n);font:700 28px/1.5 Tajawal,system-ui,Arial,sans-serif;color:var(--head);grid-row:1/3}
+.steps h3{font-size:26px;line-height:1.35}.steps p{color:var(--soft)}
+@media(min-width:860px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px}}
+</style>
+<figure class="table"><img id="p-table" src="img/table.webp" loading="lazy" decoding="async" width="1500" height="925" alt="مائدة طويلة بورود بيضاء وشموع" data-alt="a5"></figure>
+<section class="sec day"><div class="in how">
+  <div class="say"><h2 data-t="t">المائدة جاهزة قبل وصول أول ضيف</h2><p data-t="tt">المفارش والصحون والورود والشموع: كل&nbsp;شيء في&nbsp;مكانه، والفريق يخدم حتى نهاية الحفل.</p></div>
+  <ol class="steps">
+    <li><h3 data-t="s1">تراسلوننا</h3><p data-t="s1t">التاريخ والمدينة وعدد الضيوف.</p></li>
+    <li><h3 data-t="s2">تختارون الأطباق</h3><p data-t="s2t">نقترح قائمة، وتغيّرون فيها ما تشاؤون.</p></li>
+    <li><h3 data-t="s3">يصلكم الثمن مكتوبًا</h3><p data-t="s3t">قبل أي التزام.</p></li>
+    <li><h3 data-t="s4">نخدم ضيوفكم</h3><p data-t="s4t">نجهّز المكان ونقدّم الطعام ثم نرتّب كل&nbsp;شيء.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.end{background:var(--wine2);color:var(--cream)}
+.end h2{color:var(--cream);max-width:14em}
+.end dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 44px;margin:32px 0 36px}
+.end dt{color:var(--gold);font-weight:700}.end dd{margin:2px 0 0;font:700 27px/1.45 var(--disp)}
+footer{background:var(--wine);color:#dccac2;font-size:15px;line-height:1.75}
+footer .in{padding-block:34px 44px;display:grid;gap:22px}
+footer .logo{display:inline-block;padding-block:0 6px}
+footer a{text-underline-offset:4px;display:inline-block;padding-block:5px}
+.ask{color:var(--cream);font-size:18px;line-height:1.6;max-width:24em}.reach{display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 8px}footer .own a{padding-block:9px;text-align:center}
+footer p span[lang] a{display:inline;padding-block:4px;white-space:nowrap}footer div+div p+p{margin-top:8px}
+@media(min-width:860px){footer .in{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:60px}}
+</style>
+<style>
+:lang(ar) h2{line-height:1.5}
+:lang(ar) .hero h1{line-height:1.42}
+:lang(ar) .hero .lead{margin-top:18px}
+:lang(ar) .occ .name,:lang(ar) .plates h3,:lang(ar) .steps h3{line-height:1.6}
+:lang(ar) .occ p,:lang(ar) .plates p,:lang(ar) .steps p{margin-top:4px}
+@media(max-width:859px){[data-mode=light]:lang(ar) .hero .txt{padding-top:12px}}
+@media(min-width:860px){:lang(ar) .hero h1{line-height:1.36}:lang(ar) .occ p{margin-top:0}}
+</style>
+<section class="sec end" id="contact"><div class="in">
+  <h2 data-t="c">قولوا لنا التاريخ، والباقي علينا</h2>
+  <dl>
+    <div><dt data-t="c1">العنوان</dt><dd data-t="c1t">عنوانكم هنا</dd></div>
+    <div><dt data-t="c2">الأوقات</dt><dd data-t="c2t">أوقاتكم هنا</dd></div>
+  </dl>
+  <a class="wa" data-wa="" href="https://wa.me/212712287518" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.600c4.900 0 8.800 3.500 8.800 7.900s-3.900 7.900-8.800 7.900c-1.300 0-2.500-.2-3.600-.7L3.800 20.200l1.300-3.900a7.400 7.400 0 0 1-1.900-4.800c0-4.400 3.900-7.900 8.800-7.900Z"/></svg><span data-t="cta">اطلبوا الثمن على واتساب</span></a>
+</div></section>
+</main>
+<footer><div class="in">
+  <div class="own"><span class="logo" lang="en" dir="ltr">Ruvrel</span>
+    <p class="ask" data-t="f0">أنتم مموّنون وتريدون صفحة مثل هذه؟ راسلوا Ruvrel.</p>
+    <p class="reach"><a id="ask" href="https://wa.me/212712287518" target="_blank" rel="noopener" dir="ltr">WhatsApp: 07 12 28 75 18</a><span aria-live="polite"><a id="mail" href="mailto:contact@ruvrel.com" dir="ltr">contact@ruvrel.com</a></span><a href="https://instagram.com/ruvrelhq" target="_blank" rel="noopener" dir="ltr">Instagram: ruvrelhq</a></p>
+    <p data-t="f1">© 2026 Ruvrel. تصميم الموقع ونصوصه ملك لـ&nbsp;Ruvrel.</p></div>
+  <div><p data-t="f2">هذا نموذج للعرض. الأطباق والخدمات أمثلة، وتُعوَّض بمعلومات كل&nbsp;مموّن وصوره.</p>
+    <p data-t="f3">لا نجمع أي معلومات عنكم. اختيار اللغة والوضع لا يغادر جهازكم. تستضيف GitHub هذه الصفحة، وتسجّل عنوان IP للحماية.</p>
+    <p><span data-t="f4">الصور برخصة Unsplash، تصوير:</span> <span dir="ltr" lang="en"><a href="https://unsplash.com/photos/silver-teapot-and-glasses-on-tray-ZuzN-dUq6T8" target="_blank" rel="noopener">Jimmy GGG</a>, <a href="https://unsplash.com/photos/sauteed-dish-served-on-plate-k2ZCm7LCj8E" target="_blank" rel="noopener">Louis Hansel</a>, <a href="https://unsplash.com/photos/a-platter-of-meat-and-vegetables-on-a-table-OrXpKuMqoAI" target="_blank" rel="noopener">HamZa NOUASRIA</a>, <a href="https://unsplash.com/photos/pastries-on-bowl-beside-teapot-VBW7PlDhzWU" target="_blank" rel="noopener">Rachid Oucharia</a>, <a href="https://unsplash.com/photos/a-table-set-for-a-formal-dinner-with-candles-and-flowers-4k9S6O6pZJg" target="_blank" rel="noopener">Denio Rodríguez</a></span></p></div>
+</div></footer>
+
+<script>
+{
+const root=document.documentElement, $=i=>document.getElementById(i);
+const nodes=[...document.querySelectorAll('[data-t]')], pics=[...document.querySelectorAll('[data-alt]')], was=[...document.querySelectorAll('[data-wa]')];
+const T={
+ar:{copied:'تم النسخ',title:'Ruvrel، نموذج موقع لمموّني الحفلات',langs:'اللغة',toDark:'التبديل إلى الوضع الداكن',toLight:'التبديل إلى الوضع الفاتح',
+  hi:o=>'السلام عليكم، أريد معرفة الثمن'+(o?'.\nالمناسبة: '+o:'.\nالمناسبة:')+'\nالتاريخ:\nالمدينة:\nعدد الضيوف:',
+  test:'رسالة تجريبية من نموذج Ruvrel',want:'السلام عليكم، أنا مموّن، وأريد صفحة مثل نموذج Ruvrel.'},
+fr:{copied:'Copié',title:'Ruvrel, modèle de site pour traiteurs',langs:'Langue',toDark:'Passer en mode sombre',toLight:'Passer en mode clair',
+  hi:o=>'Bonjour, je voudrais un devis.\nOccasion : '+(o||'')+'\nDate :\nVille :\nNombre d’invités :',
+  test:'Message d’essai depuis le modèle Ruvrel',want:'Bonjour, je suis traiteur et je voudrais une page comme le modèle Ruvrel.',f0:'Vous êtes traiteur et vous voulez une page comme celle-ci ? Écrivez à Ruvrel.',
+  demo:'Modèle de site créé par Ruvrel pour les traiteurs',n1:'Occasions',n2:'Plats',n3:'Contact',
+  h1:'L’hospitalité marocaine, en grand',lead:'Mariage, fiançailles ou aqiqa : la table, le repas et le service chez un seul traiteur.',
+  cta:'Un devis sur WhatsApp',more:'Voir les plats',
+  o:'Quelle est votre occasion ?',ohint:'Choisissez-la : votre message est déjà rédigé dans WhatsApp.',
+  o1:'Mariage',o1t:'De l’accueil au thé et aux gâteaux jusqu’au dernier\u00a0plat.',o2:'Fiançailles',o2t:'Une table élégante pour\u00a0réunir les deux familles.',o3:'Aqiqa',o3t:'Un repas de famille, à la maison ou en salle.',o4:'Entreprise',o4t:'Déjeuner, réception ou pause-café.',
+  d:'Le repas, c’est ce qu’on retient',d1:'Couscous',d1t:'Aux légumes et aux oignons\u00a0confits, au centre de la table.',d2:'Grillades',d2t:'Kefta et légumes grillés, servis avec les salades.',d3:'Pâtisseries et thé',d3t:'Douceurs aux amandes et au sésame, avec le thé à la menthe.',
+  m:'Et aussi à table',m1:'Pastilla au poulet',m2:'Pastilla au poisson',m3:'Poulet rôti aux olives',m4:'Viande aux pruneaux',m5:'Salades marocaines',m6:'Fruits de saison',m7:'Cornes de gazelle',m8:'Jus frais',
+  t:'La table est prête avant le premier invité',tt:'Nappes, assiettes, fleurs et bougies : tout\u00a0est en place, et l’équipe sert jusqu’à la fin de la fête.',
+  s1:'Vous nous écrivez',s1t:'La date, la ville et le nombre d’invités.',s2:'Vous choisissez les plats',s2t:'Nous proposons un menu, vous le modifiez à votre\u00a0goût.',s3:'Vous recevez le prix par écrit',s3t:'Avant tout engagement.',s4:'Nous servons vos invités',s4t:'Nous installons, nous\u00a0servons, puis nous\u00a0rangeons.',
+  c:'Donnez-nous la date, on s’occupe du reste',c1:'Adresse',c1t:'Votre adresse ici',c2:'Horaires',c2t:'Vos horaires ici',
+  f1:'© 2026 Ruvrel. Le design et les textes du site appartiennent à Ruvrel.',f2:'Modèle de démonstration. Les plats et services sont des exemples, remplacés par les informations et les photos de chaque traiteur.',f3:'Nous ne collectons aucune information sur vous. Vos choix de langue et de mode ne quittent pas votre appareil. La page est hébergée par GitHub, qui enregistre l’adresse IP pour la sécurité.',f4:'Photos sous licence Unsplash, par :',
+  a1:'Théière marocaine gravée et deux verres sur un plateau',a2:'Couscous aux légumes dans un plat décoré',a3:'Kefta grillée avec tomates et oignons',a4:'Pâtisseries marocaines aux amandes près d’une théière',a5:'Longue table avec fleurs blanches et bougies'},
+en:{copied:'Copied',title:'Ruvrel, sample website for caterers',langs:'Language',toDark:'Switch to dark mode',toLight:'Switch to light mode',
+  hi:o=>'Hello, I would like a quote.\nOccasion: '+(o||'')+'\nDate:\nCity:\nNumber of guests:',
+  test:'Test message from the Ruvrel sample',want:'Hello, I am a caterer and I would like a page like the Ruvrel sample.',f0:'Are you a caterer who wants a page like this one? Message Ruvrel.',
+  demo:'Sample website by Ruvrel for event caterers',n1:'Occasions',n2:'Dishes',n3:'Contact',
+  h1:'Moroccan hospitality, done properly',lead:'Wedding, engagement or aqiqa: the table, the meal and the service, all from one caterer.',
+  cta:'Get a quote on WhatsApp',more:'See the dishes',
+  o:'What are you celebrating?',ohint:'Pick the occasion and your\u00a0WhatsApp\u00a0message is already written.',
+  o1:'Wedding',o1t:'From the tea and pastry welcome to the last\u00a0dish.',o2:'Engagement',o2t:'An elegant table to bring both families together.',o3:'Aqiqa',o3t:'A family meal, at home or in a venue.',o4:'Company event',o4t:'Lunch, reception or coffee break.',
+  d:'The food is what people remember',d1:'Couscous',d1t:'With vegetables and caramelised\u00a0onions, in the middle of the table.',d2:'From the grill',d2t:'Kefta and grilled vegetables, served with the salads.',d3:'Pastries and tea',d3t:'Almond and sesame sweets with mint tea.',
+  m:'Also on the table',m1:'Chicken pastilla',m2:'Fish pastilla',m3:'Roast chicken with olives',m4:'Meat with prunes',m5:'Moroccan salads',m6:'Seasonal fruit',m7:'Gazelle horns',m8:'Fresh juices',
+  t:'The table is ready before the first guest',tt:'Linen, plates, flowers and candles: everything is in place, and the team serves until the party ends.',
+  s1:'You message us',s1t:'The date, the city and the number of guests.',s2:'You choose the dishes',s2t:'We suggest a menu and you change what you like.',s3:'You get the price in writing',s3t:'Before you commit to anything.',s4:'We serve your guests',s4t:'We set up, serve and then clear away.',
+  c:'Tell us the date, we handle the rest',c1:'Address',c1t:'Your address here',c2:'Hours',c2t:'Your hours here',
+  f1:'© 2026 Ruvrel. The site design and texts belong to Ruvrel.',f2:'Demonstration sample. Dishes and services are examples, replaced by each caterer’s own details and photos.',f3:'We collect no information about you. Your language and mode choices never leave your device. The page is hosted by GitHub, which logs IP addresses for security.',f4:'Photos under the Unsplash License, by:',
+  a1:'Engraved Moroccan teapot and two glasses on a tray',a2:'Couscous with vegetables in a decorated dish',a3:'Grilled kefta with tomatoes and onions',a4:'Moroccan almond pastries beside a teapot',a5:'Long table with white flowers and candles'}};
+/* French puts a space before : and ? that must never start a line */
+for(const k in T.fr)if(typeof T.fr[k]==='string')T.fr[k]=T.fr[k].replace(/ (?=[:;?!])/g,'\u00a0');
+/* Arabic lives in the HTML: written once, and shown even without script */
+for(const n of nodes)T.ar[n.dataset.t]=n.textContent;
+for(const n of pics)T.ar[n.dataset.alt]=n.alt;
+
+/* WhatsApp's own official link, for every phone and computer: it opens the app when it is installed */
+const waLink=m=>'https://wa.me/212712287518?text='+encodeURIComponent(m);
+
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const save=(s,k,v)=>{try{self[s].setItem(k,v)}catch(e){}};
+try{localStorage.removeItem('rv-lang')}catch(e){} /* earlier versions kept the language for good */
+let picked='picked' in root.dataset;
+let chosen=/^(dark|light)$/.test(get('rv-mode')||'');
+const label=()=>{const t=T[root.lang],s=root.dataset.mode==='dark'?t.toLight:t.toDark;$('mode').setAttribute('aria-label',s);$('mode').title=s};
+/* in sentences, words of up to three letters (et, aux, the, in) stay with the next word, so no line ends on one */
+const tie=s=>{const w=s.split(' ');let o=w[0];for(let i=1;i<w.length;i++)o+=(w[i-1].length<4&&!/[0-9.,:;]/.test(w[i-1])?'\u00a0':' ')+w[i];return o};
+const lang=l=>{
+  const t=T[l];root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=t.title;
+  for(const n of nodes)n.textContent=n.tagName==='P'?tie(t[n.dataset.t]):t[n.dataset.t];
+  for(const n of pics)n.alt=t[n.dataset.alt];
+  for(const a of was)a.href=waLink(t.hi(t[a.dataset.wa]||'')+'\n\n'+t.test);
+  $('ask').href=waLink(t.want);
+  $('langs').setAttribute('aria-label',t.langs);
+  for(const b of $('langs').children)b.setAttribute('aria-pressed',String(b.dataset.l===l));
+  label();
+};
+const mode=m=>{root.dataset.mode=m;document.querySelector('meta[name=theme-color]').content=m==='dark'?'#2a0a13':'#fbf7ef';label()};
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){picked=true;lang(b.dataset.l);save('sessionStorage','rv-lang',b.dataset.l)}});
+addEventListener('languagechange',()=>{if(!picked)lang(phoneLang())});
+$('mode').addEventListener('click',()=>{const m=root.dataset.mode==='dark'?'light':'dark';chosen=true;mode(m);save('localStorage','rv-mode',m)});
+const mq=matchMedia('(prefers-color-scheme:dark)'), follow=()=>{if(!chosen)mode(root.dataset.theme||(mq.matches?'dark':'light'))};
+if(mq.addEventListener)mq.addEventListener('change',follow);
+const themeWatch=new MutationObserver(follow);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});
+lang(root.lang);root.classList.remove('wait');
+
+/* Instagram, Facebook and other apps show pages inside themselves and often refuse mail links: copy the address there */
+const embedded=self!==top||/; wv\)/.test(navigator.userAgent), mail=$('mail');let busy=0;
+if(embedded)mail.addEventListener('click',async e=>{
+  e.preventDefault();if(busy)return;
+  const address=mail.textContent;let done=true;
+  try{await navigator.clipboard.writeText(address)}catch(_){getSelection().selectAllChildren(mail);try{done=document.execCommand('copy')}catch(_){done=false}}
+  if(!done)return; /* the address stays selected, ready to copy by hand */
+  getSelection().removeAllRanges();mail.style.minWidth=mail.offsetWidth+'px';mail.textContent=T[root.lang].copied;
+  busy=setTimeout(()=>{mail.textContent=address;mail.style.minWidth='';busy=0},1800);
+});
+
+/* Zellige: eight-point stars whose tips touch, so the crosses appear between them */
+const star=(w,h,k)=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,r=i%2?k*Math.SQRT1_2/Math.cos(Math.PI/8):k;return(i?'L':'M')+(w/2+w*r*Math.cos(a)).toFixed(2)+' '+(h/2+h*r*Math.sin(a)).toFixed(2)}).join('')+'Z';
+const band=document.querySelector('.zellige'), pat=band.querySelector('pattern'), path=pat.querySelector('path');
+const draw=()=>{const b=band.getBoundingClientRect();if(!b.height)return;const h=b.height,w=b.width/Math.max(1,Math.round(b.width/h));pat.setAttribute('width',w);pat.setAttribute('height',h);path.setAttribute('d',star(w,h,.5)+star(w,h,.29))};
+const bandWatch=new ResizeObserver(draw);bandWatch.observe(band);draw();
+}
+</script>
+</body>
+</html>
