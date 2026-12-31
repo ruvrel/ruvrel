@@ -5,3 +5,4 @@ out/
 *.key
 *.log
 .claude/settings.local.json
+hot
