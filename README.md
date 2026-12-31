@@ -13,7 +13,7 @@
 · <a href="https://ko-fi.com/ruvrel"><b>☕ Buy me a coffee</b></a>
 </p>
 
-AI coding tools can read every file in your project, also `.env`.
+AI coding tools can read every file in your project, including `.env`.
 
 **Ruvrel** encrypts the real file and leaves a decoy in its place: the same
 names, invented values. The AI keeps working. Your program still gets the real
