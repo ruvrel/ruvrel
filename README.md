@@ -1,3 +1,5 @@
+> I used AI to help me build this. I tested everything myself.
+
 <p align="center"><img src="assets/banner.svg" alt="Ruvrel. AI sees a decoy. Your app gets the real keys." width="100%"></p>
 
 <p align="center">
