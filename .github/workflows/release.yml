@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+            name: ruvrel-linux-x64
+          - goos: linux
+            goarch: arm64
+            name: ruvrel-linux-arm64
+          - goos: darwin
+            goarch: amd64
+            name: ruvrel-macos-x64
+          - goos: darwin
+            goarch: arm64
+            name: ruvrel-macos-arm64
+          - goos: windows
+            goarch: amd64
+            name: ruvrel-windows-x64.exe
+          - goos: android
+            goarch: arm64
+            name: ruvrel-android-arm64
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CgO_ENABLED: 0
+        run: |
+          go build -ldflags="-s -w" -o ${{ matrix.name }} .        
+       - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          draft: false
+          prerelease: false
